@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MindBuddy — Your Mental Wellness Companion</title>
+  <meta name="description" content="Track moods, practice self-care, and prioritize mental well-being with MindBuddy." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading" class="loading-screen">
+  <div class="loader">
+    <svg viewBox="0 0 100 100" width="80" height="80">
+      <defs>
+        <linearGradient id="g" x1="0" x2="1">
+          <stop offset="0" stop-color="#8B5CF6" />
+          <stop offset="1" stop-color="#60A5FA" />
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="40" stroke="url(#g)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <p>MindBuddy is loading…</p>
+  </div>
+</div>
+
+<!-- Back to top -->
+<button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+<!-- Header / Nav -->
+<header class="site-header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a href="#" class="logo">MindBuddy</a>
+    <button id="mobileToggle" class="mobile-toggle" aria-label="Open menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" class="nav-link">Home</a></li>
+      <li><a href="#mood" class="nav-link">Mood Tracker</a></li>
+      <li><a href="#dashboard" class="nav-link">Wellness Tools</a></li>
+      <li><a href="#resources" class="nav-link">Resources</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="darkToggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="hero" class="hero container">
+    <div class="hero-left">
+      <h1 class="display">Your Mental Wellness Companion</h1>
+      <p class="lead">Track your emotions, build healthy habits, and prioritize your mental well-being every day.</p>
+      <div class="hero-cta">
+        <a href="#mood" class="btn primary">Get Started</a>
+        <a href="#dashboard" class="btn ghost">Explore Features</a>
+      </div>
+      <div class="trust">
+        <span>Trusted by learners & professionals • Privacy-first</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="illustration glass">
+        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7f93d1de8a4f3ad3af7a5eea0b4c3b3f" alt="Calm illustration">
+      </div>
+      <div class="floating-shapes">
+        <div class="shape s1"></div>
+        <div class="shape s2"></div>
+        <div class="shape s3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mood Tracker -->
+  <section id="mood" class="mood container reveal">
+    <h2>How are you feeling today?</h2>
+    <p class="muted">Select a mood to log your feelings. We'll keep a history for reflection.</p>
+    <div class="mood-grid" id="moodGrid">
+      <!-- Mood cards populated in HTML for accessibility -->
+      <button class="mood-card" data-mood="happy">😀<span>Happy</span></button>
+      <button class="mood-card" data-mood="good">😊<span>Good</span></button>
+      <button class="mood-card" data-mood="neutral">😐<span>Neutral</span></button>
+      <button class="mood-card" data-mood="sad">😔<span>Sad</span></button>
+      <button class="mood-card" data-mood="stressed">😭<span>Stressed</span></button>
+    </div>
+    <div id="moodMessage" class="mood-message" aria-live="polite">Select a mood to see a message.</div>
+
+    <div class="history glass">
+      <h3>Recent Mood History</h3>
+      <ul id="moodHistory" class="history-list"></ul>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard" class="dashboard container reveal">
+    <h2>Wellness Dashboard</h2>
+    <div class="grid-3">
+      <div class="card glass">
+        <h4>Daily Wellness Score</h4>
+        <div class="score-wrap">
+          <div class="score-circle" id="scoreCircle"><span id="scoreValue">78%</span></div>
+          <p class="muted">Today's summary based on moods & goals</p>
+        </div>
+      </div>
+
+      <div class="card glass">
+        <h4>Daily Goal Tracker</h4>
+        <ul class="goals" id="goals">
+          <li><label><input type="checkbox" data-goal="water"> Drink Water</label></li>
+          <li><label><input type="checkbox" data-goal="exercise"> Exercise</label></li>
+          <li><label><input type="checkbox" data-goal="meditate"> Meditate</label></li>
+          <li><label><input type="checkbox" data-goal="sleep"> Sleep 8 Hours</label></li>
+        </ul>
+        <div class="goal-progress">
+          <div class="progress-bar"><div id="goalBar" class="progress-fill"></div></div>
+          <div id="goalPct" class="muted">0% complete</div>
+        </div>
+      </div>
+
+      <div class="card glass">
+        <h4>Positive Affirmation</h4>
+        <p id="affirmationText" class="affirmation">You are stronger than you think.</p>
+        <div class="affirm-actions">
+          <button id="genAffirm" class="btn primary small">Generate Positive Thought</button>
+          <button id="saveAffirm" class="btn ghost small">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breathing tool -->
+    <div class="breathing glass reveal">
+      <h3>Breathing Exercise</h3>
+      <div class="breath-center">
+        <div id="breathCircle" class="breath-circle">&nbsp;</div>
+        <div class="breath-controls">
+          <div id="breathInstr" class="breath-instr">Ready</div>
+          <div class="breath-buttons">
+            <button id="startBreath" class="btn primary">Start</button>
+            <button id="stopBreath" class="btn ghost">Stop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Self Care Activities -->
+  <section id="selfcare" class="selfcare container reveal">
+    <h2>Self-Care Activities</h2>
+    <div class="care-grid">
+      <article class="care-card glass">
+        <div class="icon">🧘</div>
+        <h4>Meditation</h4>
+        <p class="muted">Guided sessions to calm your mind and reduce stress.</p>
+        <a class="btn ghost small" href="#">Learn More</a>
+      </article>
+      <article class="care-card glass">
+        <div class="icon">📖</div>
+        <h4>Journaling</h4>
+        <p class="muted">Short prompts to reflect and track thoughts.</p>
+        <a class="btn ghost small" href="#">Learn More</a>
+      </article>
+      <article class="care-card glass">
+        <div class="icon">🎵</div>
+        <h4>Music Therapy</h4>
+        <p class="muted">Curated playlists to soothe or energize.</p>
+        <a class="btn ghost small" href="#">Learn More</a>
+      </article>
+      <article class="care-card glass">
+        <div class="icon">🚶</div>
+        <h4>Walking</h4>
+        <p class="muted">Short walks to clear your head and boost mood.</p>
+        <a class="btn ghost small" href="#">Learn More</a>
+      </article>
+      <article class="care-card glass">
+        <div class="icon">🌿</div>
+        <h4>Nature Break</h4>
+        <p class="muted">Micro-breaks for grounding and presence.</p>
+        <a class="btn ghost small" href="#">Learn More</a>
+      </article>
+      <article class="care-card glass">
+        <div class="icon">💧</div>
+        <h4>Hydration</h4>
+        <p class="muted">Simple reminders to stay hydrated.</p>
+        <a class="btn ghost small" href="#">Learn More</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section id="resources" class="resources container reveal">
+    <h2>Mental Health Resources</h2>
+    <div class="res-grid">
+      <div class="res-card glass">
+        <div class="res-icon">🧠</div>
+        <h4>Stress Management</h4>
+        <p class="muted">Techniques and guides for managing stress.</p>
+        <a class="btn ghost small" href="#">Explore</a>
+      </div>
+      <div class="res-card glass">
+        <div class="res-icon">💚</div>
+        <h4>Anxiety Support</h4>
+        <p class="muted">Practical steps to cope with anxiety.</p>
+        <a class="btn ghost small" href="#">Explore</a>
+      </div>
+      <div class="res-card glass">
+        <div class="res-icon">🌙</div>
+        <h4>Sleep Wellness</h4>
+        <p class="muted">Routines to improve sleep quality.</p>
+        <a class="btn ghost small" href="#">Explore</a>
+      </div>
+      <div class="res-card glass">
+        <div class="res-icon">🧘‍♂️</div>
+        <h4>Mindfulness</h4>
+        <p class="muted">Practice being present and aware.</p>
+        <a class="btn ghost small" href="#">Explore</a>
+      </div>
+      <div class="res-card glass">
+        <div class="res-icon">⚡</div>
+        <h4>Productivity</h4>
+        <p class="muted">Balance focus and wellbeing at work.</p>
+        <a class="btn ghost small" href="#">Explore</a>
+      </div>
+      <div class="res-card glass">
+        <div class="res-icon">⚖️</div>
+        <h4>Emotional Balance</h4>
+        <p class="muted">Tools to understand and regulate emotions.</p>
+        <a class="btn ghost small" href="#">Explore</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Tip -->
+  <section class="tips container reveal">
+    <div class="tips-card glass">
+      <h3>Daily Wellness Tip</h3>
+      <p id="tipText" class="muted">Take a 5-minute break.</p>
+      <button id="genTip" class="btn primary small">New Tip</button>
+    </div>
+  </section>
+
+  <!-- Analytics -->
+  <section id="analytics" class="analytics container reveal">
+    <h2>Mood Analytics</h2>
+    <div class="analytics-grid">
+      <div class="analytics-card glass">
+        <h4>Weekly Mood Summary</h4>
+        <div id="weeklyChart" class="chart"></div>
+      </div>
+      <div class="analytics-card glass">
+        <h4>Most Selected Mood</h4>
+        <div id="mostMood" class="big-mood">—</div>
+      </div>
+      <div class="analytics-card glass">
+        <h4>Mood Distribution</h4>
+        <div class="dist-list" id="distList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency Support -->
+  <section class="emergency container reveal">
+    <div class="emergency-card glass">
+      <h3>If you are in crisis</h3>
+      <p>If you are experiencing emotional distress or a crisis, please seek immediate support from trusted individuals or professional services.</p>
+      <button id="getHelp" class="btn accent">Get Help</button>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact container reveal">
+    <h2>Contact</h2>
+    <form id="contactForm" class="contact-form" novalidate>
+      <div class="row">
+        <label>Name<input type="text" id="name" required></label>
+        <label>Email<input type="email" id="email" required></label>
+      </div>
+      <label>Message<textarea id="message" rows="4" required></textarea></label>
+      <div class="form-actions">
+        <button type="submit" class="btn primary">Send Message</button>
+      </div>
+      <div id="formMsg" class="form-msg"></div>
+    </form>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="brand">MindBuddy © 2026<br><span class="muted">Created by Shreeya S</span></div>
+    <div class="links">
+      <a href="#">Quick Links</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+    <div class="social">
+      <a href="#" aria-label="Twitter">🐦</a>
+      <a href="#" aria-label="LinkedIn">🔗</a>
+      <a href="#" aria-label="Instagram">📸</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Emergency Modal -->
+<div id="modal" class="modal" role="dialog" aria-hidden="true">
+  <div class="modal-content">
+    <button id="closeModal" class="modal-close" aria-label="Close">×</button>
+    <h3>Immediate Support</h3>
+    <p>If you're in crisis, contact local emergency services or a trained professional. You are not alone.</p>
+    <div class="modal-actions">
+      <a class="btn primary" href="tel:911">Call Emergency</a>
+      <a class="btn ghost" href="#">Find Local Services</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
