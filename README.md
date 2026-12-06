@@ -49,4 +49,4 @@ script.js    # mood tracking, goals, analytics, breathing, form validation
 
 Built by [Shreeya S](https://github.com/shreeyasriram10).
 
-License: not yet specified.
+License: [MIT](LICENSE).
