@@ -19,9 +19,9 @@ export const POST = route(async req => {
   const res = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
     method: 'POST', signal: AbortSignal.timeout(25_000),
     headers: { 'content-type': 'application/json', authorization: `Bearer ${companionAuth(req)}` },
-    body: JSON.stringify({ model: process.env.COMPANION_MODEL, max_tokens: 400, messages: [{ role: 'system', content: SYSTEM }, ...clean] }),
+    body: JSON.stringify({ model: process.env.COMPANION_MODEL, max_tokens: 400, reasoning: { effort: 'none' }, messages: [{ role: 'system', content: SYSTEM }, ...clean] }),
   }).catch(() => null)
-  if (!res?.ok) { console.error('[companion] gateway status', res?.status ?? 'unreachable'); throw new HttpError(502, "The AI didn't answer.") }
+  if (!res?.ok) { console.error('[companion] gateway status', res?.status ?? 'unreachable', (await res?.text().catch(() => ''))?.slice(0, 300) ?? ''); throw new HttpError(502, "The AI didn't answer.") }
   const out = await res.json() as { choices?: { message?: { content?: string } }[] }
   const reply = out.choices?.[0]?.message?.content?.trim()
   if (!reply) throw new HttpError(502, "The AI didn't answer.")

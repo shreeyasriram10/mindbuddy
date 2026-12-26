@@ -63,6 +63,21 @@ describe('accounts', () => {
     expect((await call(auth.POST, 'auth/delete', 'POST', { authKey: KEY }, { cookie })).status).toBe(200)
     expect((await db('select * from vaults')).length).toBe(before - 1)
   })
+  it('changes the password and the vault together, and signs out other devices', async () => {
+    const here = await register('h@x.co'); const there = cookieOf(await call(auth.POST, 'auth/login', 'POST', { email: 'h@x.co', authKey: KEY }))
+    await call(vault.PUT, 'vault', 'PUT', { version: 0, box: 'aa.bb' }, { cookie: here })
+    const change = (b: object, cookie?: string) => call(auth.POST, 'auth/password', 'POST', { authKey: KEY, newAuthKey: WRONG, version: 1, box: 'cc.dd', ...b }, { cookie })
+    expect((await change({})).status).toBe(401)
+    expect((await change({ authKey: WRONG }, here)).status).toBe(403)
+    expect((await change({ box: '<script>' }, here)).status).toBe(400)
+    expect((await change({ version: 0 }, here)).status).toBe(409)
+    expect((await call(auth.POST, 'auth/login', 'POST', { email: 'h@x.co', authKey: KEY })).status).toBe(200)
+    expect(await (await change({}, here)).json()).toEqual({ version: 2 })
+    expect(await (await call(vault.GET, 'vault', 'GET', undefined, { cookie: here })).json()).toEqual({ version: 2, box: 'cc.dd' })
+    expect((await call(vault.GET, 'vault', 'GET', undefined, { cookie: there })).status).toBe(401)
+    expect((await call(auth.POST, 'auth/login', 'POST', { email: 'h@x.co', authKey: KEY })).status).toBe(401)
+    expect((await call(auth.POST, 'auth/login', 'POST', { email: 'h@x.co', authKey: WRONG })).status).toBe(200)
+  })
 })
 describe('vault', () => {
   it('keeps people apart and rejects stale saves', async () => {

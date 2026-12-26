@@ -4,7 +4,7 @@ const TITLE = { privacy: 'Privacy', terms: 'Terms', missing: "Nothing here but s
 export default function Legal({ page }: { page: keyof typeof TITLE }) {
   usePageTitle(TITLE[page])
   return (
-    <main id="main" className="article" style={{ margin: 'auto', padding: '40px 20px 80px' }}><Link className="brand" to="/"><img src="/icon.svg" alt="" />MindBuddy</Link><h1>{TITLE[page]}</h1>
+    <main id="main" className="article plain-page"><Link className="brand" to="/"><img src="/icon.svg" alt="" />MindBuddy</Link><h1>{TITLE[page]}</h1>
       {page === 'missing' && <><p>That page has moved, or it was never here. Happens to all of us.</p><Link className="btn" style={{ justifySelf: 'start' }} to="/app">Take me back</Link></>}
       {page === 'privacy' && <div className="stack"><p>The short version: what you write stays on your device, there are no ads, and nobody's tracking you. Here's the longer version.</p>
         <h2>What's on your device</h2><p>Your check-ins, habits, journal pages and sessions are saved in your browser. If someone else uses the same browser, they could read them. You can download everything or wipe it any time, in Settings.</p>

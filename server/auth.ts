@@ -17,9 +17,12 @@ const cookie = (req: Request, value: string, maxAge: number) =>
   `${name(req)}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${local(req) ? '' : '; Secure'}`
 const token = (req: Request) => req.headers.get('cookie')?.split(/;\s*/).find(c => c.startsWith(`${name(req)}=`))?.split('=')[1]
 
+export const sessionHash = (req: Request) => sha(token(req) ?? '')
+
 export async function openSession(req: Request, userId: string) {
   const t = randomBytes(32).toString('base64url')
   await db(`delete from sessions where expires_at < now()`)
+  await db(`delete from rate_limits where resets_at < now()`)
   await db(`insert into sessions (token_hash, user_id, expires_at) values ($1, $2, now() + make_interval(days => $3))`, [sha(t), userId, DAYS])
   return cookie(req, t, DAYS * 86400)
 }

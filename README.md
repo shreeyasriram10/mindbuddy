@@ -19,7 +19,9 @@ MindBuddy is a self-care tool, not medical care. In India, call Tele-MANAS on **
 | Talk to Nim | On-device replies written in advance, optional AI replies, and helplines shown at once when a message suggests danger |
 | Insights | Daily mood chart, distribution and habit comparison, all counted from your own entries |
 | Learn | Twelve short guides with named sources |
-| Settings | Light and dark, movement on or off, backup and restore, optional encrypted sync |
+| Sign up and Sign in | Optional account for encrypted sync between devices. Show or hide the password, clear messages when something's wrong |
+| Settings | Light and dark, movement on or off, backup and restore, sync, password change, sign out, account deletion |
+| Sources | Where the advice, helplines, tools and licences come from |
 
 Everything works without an account and is saved in the browser. People who used MindBuddy v1 keep their moods, goals and theme.
 
@@ -42,10 +44,12 @@ Copy `.env.example` to `.env`, or add these in Vercel under Project Settings, En
 
 | Variable | Turns on |
 | --- | --- |
-| `DATABASE_URL` | Accounts, encrypted sync, contact form delivery, shared rate limits. Any Postgres. Tables are created on first use |
-| `COMPANION_MODEL` | AI replies through Vercel AI Gateway, for example `anthropic/claude-haiku-5.5`. Uses paid credits |
+| `DATABASE_URL` or `POSTGRES_URL` | Accounts, encrypted sync, contact form delivery, shared rate limits. Any Postgres. Tables are created on first use |
+| `COMPANION_MODEL` | AI replies through Vercel AI Gateway, for example `anthropic/claude-haiku-5.5`. Uses paid credits, and Vercel needs a card on the account first, even for its free credit |
 | `AI_GATEWAY_API_KEY` | Only needed outside Vercel, or if OIDC is off |
 | `COMPANION_DAILY_LIMIT` | Total AI replies a day, 200 by default |
+
+To switch accounts on in Vercel: open the project, go to Storage, create a Neon Postgres database on the free plan, connect it to the project, then redeploy. Vercel adds `DATABASE_URL` by itself.
 
 ## Documentation
 

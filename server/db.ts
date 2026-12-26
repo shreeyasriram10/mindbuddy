@@ -15,15 +15,20 @@ let ready: Promise<void> | null = null
 
 /** Tests pass an in-memory Postgres here. */
 export function useDatabase(q: Query | null) { override = q; ready = null }
-export const hasDatabase = () => !!override || !!process.env.DATABASE_URL
+/** Neon and most hosts set DATABASE_URL; some set POSTGRES_URL. */
+const url = () => process.env.DATABASE_URL || process.env.POSTGRES_URL
+export const hasDatabase = () => !!override || !!url()
 
 const raw: Query = async (sql, params = []) => {
   if (override) return override(sql, params)
-  pool ??= new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 8_000 })
+  pool ??= new pg.Pool({ connectionString: url(), max: 3, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 8_000 })
   return (await pool.query(sql, params)).rows as never
 }
 export const db: Query = async (sql, params) => {
-  ready ??= (async () => { for (const s of SCHEMA) await raw(s) })().catch(e => { ready = null; throw e })
+  ready ??= (async () => {
+    // Two first visitors can create the same table at once. Postgres rejects one of them, so try again.
+    for (let attempt = 0; ; attempt++) try { for (const s of SCHEMA) await raw(s); return } catch (e) { if (attempt === 2) throw e }
+  })().catch(e => { ready = null; throw e })
   await ready
   return raw(sql, params)
 }

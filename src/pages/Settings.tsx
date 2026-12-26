@@ -1,6 +1,9 @@
 import { useState } from 'react'
-import { say, usePageTitle } from '../components/ui'
-import { deleteAccount, signIn, signOut, syncNow, useCloud } from '../lib/cloud'
+import { Link } from 'react-router'
+import { PasswordField } from '../components/PasswordField'
+import { askSignOut, say, usePageTitle } from '../components/ui'
+import { newPasswordProblem, repeatProblem } from '../lib/account'
+import { changePassword, deleteAccount, syncNow, useCloud } from '../lib/cloud'
 import { dayKey, merge, sanitize } from '../lib/data'
 import { setMotion, useMotionOn } from '../lib/motion'
 import { actions, getData, replaceData, useData } from '../lib/store'
@@ -8,20 +11,24 @@ import { theme, setTheme } from '../lib/theme'
 
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 function Account() {
-  const c = useCloud(); const [mode, setMode] = useState<'login' | 'register'>('register'); const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [leaving, setLeaving] = useState(false)
-  const run = async (f: () => Promise<void>) => { setBusy(true); setError(''); try { await f() } catch (e) { setError((e as Error).message) } finally { setBusy(false) } }
-  if (!c.features?.accounts) return <section className="panel stack"><h2>Use it on your other devices</h2><p>{c.features ? "This isn't switched on yet, so everything stays on this device. If you want to move your stuff somewhere else, use the backup below." : "We can't reach the server right now. Don't worry, everything still works and saves on this device."}</p></section>
-  if (c.email) return (
-    <section className="panel stack"><h2>Synced as {c.email}</h2><p role="status">{c.sync === 'syncing' ? 'Syncing…' : c.sync === 'error' ? 'Not synced' : c.syncedAt ? `Last synced at ${new Date(c.syncedAt).toLocaleTimeString()}` : ''}</p>{c.error && <p className="notice bad">{c.error}</p>}{error && <p className="notice bad" role="alert">{error}</p>}
-      <div className="row"><button className="btn" disabled={c.sync === 'syncing'} onClick={() => void syncNow()}>Sync now</button><button className="btn soft" disabled={busy} onClick={() => void run(async () => { await signOut(); say("Signed out. Your stuff is still on this device.") })}>Sign out</button><button className="link" style={{ color: 'var(--alert)' }} onClick={() => setLeaving(!leaving)}>Delete account</button></div>
-      {leaving && <form className="stack notice bad" onSubmit={e => { e.preventDefault(); const pw = String(new FormData(e.currentTarget).get('password')); void run(async () => { await deleteAccount(pw); setLeaving(false); say('Account deleted, and the synced copy with it') }) }}><p>This deletes your account and the synced copy for good. Whatever's on this device stays put.</p><label className="field">Password<input className="input" name="password" type="password" autoComplete="current-password" required /></label><button className="btn danger" disabled={busy}>Delete account for good</button></form>}
-    </section>)
+  const c = useCloud(); const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [panel, setPanel] = useState<'password' | 'delete' | null>(null); const [pw, setPw] = useState({ now: '', next: '', again: '' }); const [tried, setTried] = useState(false)
+  const show = (p: typeof panel) => { setPanel(panel === p ? null : p); setError(''); setTried(false); setPw({ now: '', next: '', again: '' }) }
+  const run = async (f: () => Promise<void>) => { setBusy(true); setError(''); try { await f(); show(panel) } catch (e) { setError((e as Error).message) } finally { setBusy(false) } }
+  if (!c.email) return <section className="panel stack" id="account"><h2>Use it on your other devices</h2><p>{c.features?.accounts ? "Only if you want to. Make an account and your entries follow you around. We lock everything on your device before it's sent, so we can't read a word of it." : !c.checked ? 'One sec…' : c.features ? "Accounts aren't switched on yet, so everything stays on this device. If you want to move your stuff somewhere else, use the backup below." : "We can't reach the server right now. Don't worry, everything still works and saves on this device."}</p>
+    {c.error && <p className="notice bad">{c.error}</p>}{c.features?.accounts && <div className="row"><Link className="btn" to="/signup">Create an account</Link><Link className="btn soft" to="/signin">Sign in</Link></div>}</section>
+  const wrong = { now: pw.now ? '' : "We'll need your current password.", next: newPasswordProblem(pw.next, c.email), again: repeatProblem(pw.next, pw.again) }
   return (
-    <section className="panel stack"><h2>Use it on your other devices</h2><p>Only if you want to. We lock everything on your device before it's sent, so we can't read a word of it. The catch: we can't reset your password either. If you forget it, the synced copy is gone for good.</p>{(error || c.error) && <p className="notice bad" role="alert">{error || c.error}</p>}
-      <form className="stack" style={{ maxWidth: 420 }} onSubmit={e => { e.preventDefault(); const f = new FormData(e.currentTarget); void run(async () => { await signIn(mode, String(f.get('email')), String(f.get('password'))); say("You're in, and everything's synced") }) }}>
-        <label className="field">Email<input className="input" name="email" type="email" autoComplete="email" required /></label>
-        <label className="field">Password<input className="input" name="password" type="password" autoComplete={mode === 'register' ? 'new-password' : 'current-password'} minLength={mode === 'register' ? 12 : undefined} required /></label>{mode === 'register' && <p className="small quiet">At least 12 characters. A few random words you'll remember work great.</p>}
-        <div className="row"><button className="btn" disabled={busy}>{busy ? 'One sec…' : mode === 'register' ? 'Create account' : 'Sign in'}</button><button type="button" className="link" onClick={() => { setMode(mode === 'register' ? 'login' : 'register'); setError('') }}>{mode === 'register' ? 'I already have an account' : 'I need an account'}</button></div></form></section>)
+    <section className="panel stack" id="account"><h2 style={{ overflowWrap: 'anywhere' }}>Synced as {c.email}</h2><p role="status">{c.sync === 'syncing' ? 'Syncing…' : c.sync === 'error' ? 'Not synced' : c.syncedAt ? `Last synced at ${new Date(c.syncedAt).toLocaleTimeString()}` : ''}</p>{c.error && <p className="notice bad">{c.error}</p>}
+      <div className="row"><button className="btn" disabled={c.sync === 'syncing'} onClick={() => void syncNow()}>Sync now</button><button className="btn soft" onClick={askSignOut}>Sign out</button></div>
+      <div className="row" style={{ gap: 22 }}><button className="link" aria-expanded={panel === 'password'} onClick={() => show('password')}>Change password</button><button className="link" style={{ color: 'var(--alert)' }} aria-expanded={panel === 'delete'} onClick={() => show('delete')}>Delete account</button></div>
+      {panel === 'password' && <form className="stack narrow" noValidate onSubmit={e => { e.preventDefault(); setTried(true); if (wrong.now || wrong.next || wrong.again) return; void run(async () => { await changePassword(pw.now, pw.next); say('New password saved. Your other devices are signed out') }) }}>
+        <PasswordField label="Current password" name="current" autoComplete="current-password" value={pw.now} onChange={now => setPw({ ...pw, now })} error={tried ? wrong.now : ''} />
+        <PasswordField label="New password" name="next" autoComplete="new-password" value={pw.next} onChange={next => setPw({ ...pw, next })} error={tried ? wrong.next : ''} hint="At least 12 characters." />
+        <PasswordField label="New password again" name="again" autoComplete="new-password" value={pw.again} onChange={again => setPw({ ...pw, again })} error={tried ? wrong.again : ''} />
+        {error && <p className="notice bad" role="alert">{error}</p>}<p className="small quiet">We'll lock your entries again with the new one. Your other devices will need it to sign back in.</p><button className="btn" disabled={busy}>{busy ? 'Saving…' : 'Save new password'}</button></form>}
+      {panel === 'delete' && <form className="stack notice bad" noValidate onSubmit={e => { e.preventDefault(); setTried(true); if (wrong.now) return; void run(async () => { await deleteAccount(pw.now); say('Account deleted, and the synced copy with it') }) }}><p>This deletes your account and the synced copy for good. Whatever's on this device stays put.</p>
+        <PasswordField label="Your password" name="current" autoComplete="current-password" value={pw.now} onChange={now => setPw({ ...pw, now })} error={tried ? wrong.now : ''} />{error && <p role="alert">{error}</p>}<button className="btn danger" disabled={busy}>{busy ? 'Deleting…' : 'Delete account for good'}</button></form>}
+    </section>)
 }
 export default function Settings() {
   usePageTitle('Settings')
@@ -40,6 +47,7 @@ export default function Settings() {
         <div className="row"><button className="btn soft" onClick={download}>Download a backup</button><label className="btn soft" style={{ cursor: 'pointer' }}>Bring in a backup<input className="sr" type="file" accept="application/json,.json" onChange={e => { void restore(e.target.files?.[0]); e.target.value = '' }} /></label><button className="link" style={{ color: 'var(--alert)' }} onClick={() => setErase(!erase)}>Erase this device</button></div>
         <p className="small quiet">Anyone who opens that file can read it, so keep it somewhere private.</p>
         {erase && <div className="notice bad stack"><p>{email ? "Sign out first. Otherwise it'll all sync right back from your account." : "This wipes every check-in, habit and journal page from this browser. There's no undo."}</p><div className="row"><button className="btn danger" disabled={!!email} onClick={() => { actions.eraseDevice(); setErase(false); say('All gone. Fresh start.') }}>Yes, erase it all</button><button className="btn soft" onClick={() => setErase(false)}>No, keep it</button></div></div>}</section>
+      <p className="small quiet"><Link to="/sources">Where our advice comes from</Link>, <Link to="/privacy">privacy</Link> and <Link to="/terms">terms</Link></p>
     </>
   )
 }

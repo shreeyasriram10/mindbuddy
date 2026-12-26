@@ -11,6 +11,7 @@ All routes are Vercel functions in `/api`, return JSON, and answer errors as `{ 
 | `/api/auth/register` | POST | Database | `{ email, authKey }` creates an account and session |
 | `/api/auth/login` | POST | Database | `{ email, authKey }` opens a session |
 | `/api/auth/logout` | POST | Database | Ends the session |
+| `/api/auth/password` | POST | Session | `{ authKey, newAuthKey, version, box }` changes the password and vault together |
 | `/api/auth/delete` | POST | Session | `{ authKey }` deletes the account and vault |
 | `/api/vault` | GET | Session | `{ version, box }`, where `box` is ciphertext |
 | `/api/vault` | PUT | Session | Saves if `version` is current, otherwise 409 |
@@ -23,8 +24,8 @@ All routes are Vercel functions in `/api`, return JSON, and answer errors as `{ 
 
 | Service | Status | Needs | Docs |
 | --- | --- | --- | --- |
-| Vercel AI Gateway (`/v1/chat/completions`) | Written and tested against a stand-in. Not yet run with a real model | `COMPANION_MODEL`, plus OIDC on Vercel or `AI_GATEWAY_API_KEY`. Paid | https://vercel.com/docs/ai-gateway |
-| Postgres | Tested on a real server. Not yet connected in production | `DATABASE_URL` | https://www.postgresql.org/docs |
+| Vercel AI Gateway (`/v1/chat/completions`) | Reaches the gateway from Vercel, which refuses until a card is on the Vercel account (`customer_verification_required`). Tested against a stand-in, not yet with a real model. Off on the live site | `COMPANION_MODEL`, plus OIDC on Vercel or `AI_GATEWAY_API_KEY`. Paid | https://vercel.com/docs/ai-gateway |
+| Postgres | Tested on a real server. Not yet connected in production | `DATABASE_URL` or `POSTGRES_URL` | https://www.postgresql.org/docs |
 
 No other third-party service is called while the site runs. Fonts are served from the site itself.
 

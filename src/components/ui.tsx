@@ -1,5 +1,6 @@
 import { motion, useSpring, useTransform } from 'motion/react'
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { signOut, useCloud } from '../lib/cloud'
 import { useMotionOn } from '../lib/motion'
 import idle from '../assets/lottie/nim-idle.json?url'
 import celebrate from '../assets/lottie/nim-celebrate.json?url'
@@ -55,6 +56,18 @@ export function HelpDialog() {
     <p>You don't need to be sure it's "serious enough" to call. It's okay to call for a friend, too.</p>
     <Numbers />
     <button className="btn soft" onClick={() => ref.current?.close()}>Close</button>
+  </dialog>
+}
+const openLeave = new Set<() => void>()
+export const askSignOut = () => openLeave.forEach(f => f())
+export function SignOutDialog() {
+  const ref = useRef<HTMLDialogElement>(null); const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const { email } = useCloud()
+  useEffect(() => { const f = () => { setError(''); if (!ref.current?.open) ref.current?.showModal() }; openLeave.add(f); return () => { openLeave.delete(f) } }, [])
+  const leave = async (clear: boolean) => { setBusy(true); setError(''); try { await signOut(clear); ref.current?.close(); say(clear ? 'Signed out, and this device is clear' : 'Signed out. Your entries are still on this device') } catch (e) { setError((e as Error).message) } finally { setBusy(false) } }
+  return <dialog ref={ref} className="help" aria-labelledby="leave-title" onClick={e => { if (e.target === ref.current) ref.current.close() }}>
+    <h2 id="leave-title">Heading off?</h2><p>You're signed in as <b style={{ overflowWrap: 'anywhere' }}>{email}</b>. If other people use this device, clear it on your way out. Everything will be waiting when you sign back in.</p>
+    {error && <p className="notice bad" role="alert">{error}</p>}
+    <button className="btn" disabled={busy} onClick={() => void leave(false)}>{busy ? 'One sec…' : 'Sign out'}</button><button className="btn soft" disabled={busy} onClick={() => void leave(true)}>Sign out and clear this device</button><button className="link" style={{ justifySelf: 'center' }} onClick={() => ref.current?.close()}>Never mind, stay</button>
   </dialog>
 }
 export const Empty = ({ title, children }: { title: string; children: ReactNode }) => <div className="empty"><NimLottie /><div><h2>{title}</h2>{children}</div></div>
