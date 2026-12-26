@@ -21,9 +21,9 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
   let res: Response
   try {
     res = await fetch(`/api/${path}`, { method, credentials: 'same-origin', headers: body === undefined ? {} : { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
-  } catch { throw new ApiError(0, 'No connection. Check your internet and try again.') }
+  } catch { throw new ApiError(0, "You seem to be offline. Check your internet and try again.") }
   const json = await res.json().catch(() => null) as { error?: string } | null
-  if (!res.ok || !json) throw new ApiError(res.status, json?.error ?? 'The server did not answer properly. Try again in a minute.')
+  if (!res.ok || !json) throw new ApiError(res.status, json?.error ?? "The server didn't answer. Try again in a minute.")
   return json as T
 }
 
@@ -49,15 +49,15 @@ async function round(): Promise<void> {
       return
     } catch (e) { if (!(e instanceof ApiError && e.status === 409)) throw e }
   }
-  throw new Error('Another device keeps changing your entries. Try again in a minute.')
+  throw new Error("Your other device is busy saving. Try again in a minute.")
 }
 export function syncNow(): Promise<void> {
   if (!key || !state.email) return Promise.resolve()
   if (running) { again = true; return running }
   set({ sync: 'syncing', error: null })
   running = round().then(() => set({ sync: 'synced', syncedAt: Date.now() }), (e: Error) => {
-    if (e instanceof ApiError && e.status === 401) { key = null; set({ email: null, sync: 'off', error: 'You were signed out. Sign in again to keep syncing.' }) }
-    else set({ sync: 'error', error: e.name === 'OperationError' ? 'Your synced entries could not be unlocked on this device. Sign out and sign in again.' : e.message })
+    if (e instanceof ApiError && e.status === 401) { key = null; set({ email: null, sync: 'off', error: "You've been signed out. Sign in again to keep syncing." }) }
+    else set({ sync: 'error', error: e.name === 'OperationError' ? "We couldn't unlock your synced entries here. Sign out, then sign in again." : e.message })
   }).finally(() => { running = null; if (again) { again = false; void syncNow() } })
   return running
 }
@@ -71,7 +71,7 @@ export async function startCloud() {
     const me = await api<{ email: string | null }>('auth/me')
     if (!me.email) return
     key = (await loadKey().catch(() => undefined)) ?? null
-    if (!key) { set({ error: 'Sign in again on this device to unlock your entries.' }); return }
+    if (!key) { set({ error: "Sign in again to unlock your entries on this device." }); return }
     set({ email: me.email }); void syncNow()
   } catch { set({ features: null }) }
 }

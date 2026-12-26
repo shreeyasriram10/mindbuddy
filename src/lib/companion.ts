@@ -2,38 +2,38 @@ import { looksLikeCrisis } from './safety'
 
 export type Reply = { text: string; links?: { to: string; label: string }[]; crisis?: boolean }
 const L = {
-  breathe: { to: '/app/breathe', label: 'Breathe for a minute' }, sit: { to: '/app/meditate', label: 'Sit by the lake' },
+  breathe: { to: '/app/breathe', label: 'Breathe with me' }, sit: { to: '/app/meditate', label: 'Go sit by the lake' },
   write: { to: '/app/journal', label: 'Write it down' }, learn: (slug: string, label: string) => ({ to: `/app/learn/${slug}`, label }),
 }
 const TOPICS: { match: RegExp; replies: Reply[] }[] = [
   { match: /\b(panic\w*|anxi\w*|worr(y|ied|ying)|nervous|scared|overthink\w*)\b/i, replies: [
-    { text: 'That sounds like a lot of worry to carry. Before we go further, look around and name five things you can see. What is the first one?', links: [L.learn('anxiety-support', 'Grounding, step by step')] },
-    { text: 'Worry likes to talk about later. What is one thing that is true right now, in the room you are in?', links: [L.breathe] }] },
-  { match: /\b(exam\w*|test|deadline\w*|assignment\w*|placement\w*|interview\w*|study\w*|marks|project|work|boss|office)\b/i, replies: [
-    { text: 'That is a real load. If you could only move one small piece of it today, which would make tomorrow lighter?', links: [L.learn('productivity', 'Planning a kinder day')] },
-    { text: 'When everything feels urgent, it helps to get it out of your head. Want to list it all, then circle one?', links: [L.write] }] },
+    { text: "Ugh, that sounds exhausting. Try something with me? Look around and tell me five things you can see. What's the first one?", links: [L.learn('anxiety-support', 'Show me the whole trick')] },
+    { text: "Worry loves talking about later. What's actually happening right now, in the room you're in?", links: [L.breathe] }] },
+  { match: /\b(exam\w*|test|deadline\w*|assignment\w*|placement\w*|interview\w*|study\w*|studies|marks|project|work|boss|office)\b/i, replies: [
+    { text: "That's a lot on your plate. If you could finish just one bit of it today, which bit would make tomorrow easier?", links: [L.learn('productivity', 'Help me plan')] },
+    { text: "When it all feels urgent, I'd get it out of your head first. Want to write the whole list down and then circle one thing?", links: [L.write] }] },
   { match: /\b(sleep\w*|insomnia|awake|tired|exhausted|nightmare\w*)\b/i, replies: [
-    { text: 'Being tired makes everything heavier. What has the last hour before bed looked like this week?', links: [L.learn('sleep-wellness', 'A softer evening')] },
-    { text: 'If you are up right now, you do not have to force sleep. Resting quietly still counts. Shall we slow your breath down?', links: [L.breathe] }] },
+    { text: "Everything's harder when you're tired. What do you usually end up doing in the last hour before bed?", links: [L.learn('sleep-wellness', "Things that might help")] },
+    { text: "If you're lying there awake, don't fight it. Just resting still does you some good. Shall we slow your breathing down?", links: [L.breathe] }] },
   { match: /\b(lonely|alone|no one|nobody|friend\w*|left out|miss(ing)?)\b/i, replies: [
-    { text: 'Feeling on your own with something hurts. Is there one person you could send a small message to today, even just "thinking of you"?' },
-    { text: 'I am glad you said it, even to a cloud. I am only software, so I would love for a person to hear it too. Who feels easiest to talk to?', links: [L.write] }] },
+    { text: 'That hurts. Is there someone you could text today? It can be tiny, like "hey, was thinking of you".' },
+    { text: "I'm glad you told me. But I'm just a cloud in an app, and I'd love for a real person to hear this too. Who's easiest to talk to?", links: [L.write] }] },
   { match: /\b(angry|anger|furious|annoyed|frustrat\w*|unfair|fight|argument)\b/i, replies: [
-    { text: 'Something crossed a line for you. What do you wish had happened instead?', links: [L.write] },
-    { text: 'Anger moves through the body. A brisk walk or a few long out-breaths can take the edge off before you decide what to do.', links: [L.breathe] }] },
+    { text: "Yeah, I'd want to know more about that. What do you wish had happened instead?", links: [L.write] },
+    { text: "That kind of anger needs somewhere to go. A fast walk or a few long breaths out can take the edge off before you decide anything.", links: [L.breathe] }] },
   { match: /\b(sad|cry\w*|down|low|empty|hopeless|heartbr\w*|grief|died|lost)\b/i, replies: [
-    { text: 'I am sorry it is heavy today. You do not have to fix it right now. Do you want to say a little about what it is like?', links: [L.write] },
-    { text: 'That sounds painful. Has it been like this for a few days, or is today different? If it stays for two weeks or more, a doctor or counsellor can really help.', links: [L.learn('emotional-balance', 'Making room for a feeling')] }] },
+    { text: "I'm sorry. You don't have to fix it tonight. Do you want to tell me a bit about it?", links: [L.write] },
+    { text: "That sounds really heavy. Has it been like this for a while, or is it just today? If it's been two weeks or more, a doctor or counsellor can really help.", links: [L.learn('emotional-balance', 'When a feeling is really big')] }] },
   { match: /\b(happy|great|good|proud|excited|grateful|better|passed|won)\b/i, replies: [
-    { text: 'I like hearing that. What part of it do you want to remember in a month?', links: [L.write] },
-    { text: 'Good. Stay with it for one breath before the next thing. What helped it happen?' }] },
-  { match: /\b(who are you|are you (real|human|a bot|ai)|what are you)\b/i, replies: [{ text: 'I am Nim, the cloud from your globe. I am software: here I pick from replies written in advance, based on words in your message. I cannot understand you the way a person can.' }] },
-  { match: /^\s*(hi|hello|hey|namaste|vanakkam)\b/i, replies: [{ text: 'Hello. How is the weather in there today?' }] },
+    { text: "Oh, that's lovely! What bit of it do you want to remember a month from now?", links: [L.write] },
+    { text: "Yes! Enjoy it for a second before you run off to the next thing. What helped?" }] },
+  { match: /\b(who are you|are you (real|human|a bot|ai)|what are you)\b/i, replies: [{ text: "I'm Nim, the cloud from your globe! I'm not a person, though. I pick from replies that were written ahead of time, going by the words you use. So I'll get it wrong sometimes." }] },
+  { match: /^\s*(hi|hello|hey|namaste|vanakkam)\b/i, replies: [{ text: "Hey you. How's the weather in there today?" }] },
 ]
 const OPEN: Reply[] = [
-  { text: 'Tell me a little more. What is the part that keeps coming back?' },
-  { text: 'I hear you. Where do you notice it in your body, if anywhere?', links: [L.breathe] },
-  { text: 'Thank you for saying it. What would make the next hour one step easier?', links: [L.sit, L.write] },
+  { text: "Tell me a bit more? What's the part that keeps coming back?" },
+  { text: 'Got it. Do you feel it anywhere in your body, like your chest or your shoulders?', links: [L.breathe] },
+  { text: "Thanks for telling me. What would make the next hour a little easier?", links: [L.sit, L.write] },
 ]
 /** Replies on this device, with no network. `turn` rotates replies so they do not repeat. */
 export function localReply(text: string, turn: number): Reply {
@@ -42,4 +42,4 @@ export function localReply(text: string, turn: number): Reply {
   const from = topic?.replies ?? OPEN
   return from[turn % from.length]
 }
-export const crisisReply: Reply = { crisis: true, text: 'I am really glad you told me. You deserve a person with you right now. Please call, or show this to someone near you.' }
+export const crisisReply: Reply = { crisis: true, text: "I'm really glad you told me. You shouldn't have to be alone with this. Please call one of these numbers, or show this to someone near you." }

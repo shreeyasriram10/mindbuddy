@@ -1,23 +1,23 @@
 import type { Mood } from '../lib/types'
-/** The first five are from MindBuddy v1. */
 export const THOUGHTS = [
-  'You are stronger than you think.', 'Progress matters more than perfection.', 'Every day is a fresh start.', 'Your feelings are valid.', 'You are worthy of care and kindness.',
-  'You can do this slowly.', 'Rest is part of the work.', 'One small thing is enough for now.', 'You have come through hard days before.', 'You are allowed to ask for help.',
+  "You're stronger than you think.", "It doesn't have to be perfect. It just has to be a bit further along.", "Tomorrow's a clean page.", 'What you feel makes sense, even if you can\'t explain it.',
+  'Be as nice to yourself as you\'d be to a friend.', "There's no rush. Go at your own speed.", 'Resting is not the same as giving up.', 'One small thing is plenty for today.',
+  "You've had hard days before, and you got through every one.", "Asking for help is allowed. It's actually pretty brave.",
 ]
 export const TIPS = [
-  'Take a 5-minute break.', 'Drink a glass of water.', 'Go for a short walk.', 'Name one thing you are grateful for today.', 'Stretch for two minutes.',
-  'Open a window and look at the farthest thing you can see.', 'Send one kind message.', 'Put your phone in another room for ten minutes.', 'Let your shoulders drop.', 'Write tomorrow\'s first task down, then leave it.',
+  'Get up and leave your desk for five minutes.', 'Go drink a glass of water. A whole one.', 'Take the long way to wherever you\'re going next.', 'Think of one thing that went okay today.', 'Stand up and stretch like you just woke up.',
+  'Open a window and find the farthest thing you can see.', 'Text someone just to say hi.', 'Leave your phone in another room for ten minutes.', 'Drop your shoulders. They were up by your ears, right?', "Write down tomorrow's first task, then stop thinking about it.",
 ]
 export const MOOD_MESSAGE: Record<Mood, string> = {
-  happy: 'Sun is out. Enjoy it, and maybe note what brought it.',
-  good: 'A clear day. Little wins count.',
-  neutral: 'Soft cloud is weather too. A steady day is fine.',
-  sad: 'It is okay to slow down. You do not have to push the rain away.',
-  stressed: 'High wind. One small break, one slow breath.',
+  happy: 'Love that for you! Want to jot down what made it good?',
+  good: 'Nice. Good days are worth writing down too.',
+  neutral: "Just okay is a perfectly fine way to be.",
+  sad: "Sorry it's a rough one. You don't have to fix anything right now.",
+  stressed: "That's a lot at once. Want to take one slow breath before the next thing?",
 }
-export const TAGS = ['Sleep', 'Study', 'Work', 'Family', 'Friends', 'Health', 'Money', 'Weather', 'News', 'Just because']
+export const TAGS = ['Sleep', 'Studies', 'Work', 'Family', 'Friends', 'Health', 'Money', 'Weather', 'News', 'No idea']
 export const PROMPTS = [
-  'What took the most energy today?', 'What went a little better than you expected?', 'What are you carrying that is not yours?',
-  'Describe today as weather. What kind of sky was it?', 'What would you tell a friend who had your day?', 'What do you want less of this week?',
-  'Who made today easier, and how?', 'What are you looking forward to, even slightly?', 'What did you notice on the way somewhere?',
+  'What drained you today?', 'What went better than you thought it would?', "What are you worrying about that isn't yours to fix?",
+  'If today were weather, what would it be?', 'What would you say to a friend who had your day?', 'What could you do with less of this week?',
+  'Who made today a bit easier?', 'What are you looking forward to, even a little?', "What's something small you noticed today?",
 ]

@@ -19,7 +19,7 @@ export function NimLottie({ kind = 'idle', className = 'lottie' }: { kind?: 'idl
   }, [kind, motionOk])
   return <div ref={box} className={className} aria-hidden="true" />
 }
-export const Loader = ({ full }: { full?: boolean }) => <div className={full ? 'loader full' : 'loader'} role="status"><NimLottie /><p className="quiet">Opening…</p></div>
+export const Loader = ({ full }: { full?: boolean }) => <div className={full ? 'loader full' : 'loader'} role="status"><NimLottie /><p className="quiet">One sec…</p></div>
 
 /** Spring-driven number. Adapted from Subframe Motion Library "animated-number", originally Motion Primitives (MIT, © 2024 ibelick). See SOURCES.md. */
 export function CountTo({ value }: { value: number }) {
@@ -43,16 +43,16 @@ export function Toaster() {
 const openHelp = new Set<() => void>()
 export const showHelp = () => openHelp.forEach(f => f())
 export function Numbers() {
-  return <><a className="call" href="tel:14416"><span><span className="strong">Tele-MANAS</span><br /><span className="small">Free mental health support in India, 24 hours, about 20 languages</span></span><b>14416</b></a>
-    <a className="call first" href="tel:112"><span><span className="strong">Emergency</span><br /><span className="small">If someone is in danger now (India)</span></span><b>112</b></a>
-    <p className="small quiet">Tele-MANAS also answers on <a href="tel:18008914416">1800-891-4416</a>. Outside India, call your local emergency number, or look up a line at <a href="https://findahelpline.com" target="_blank" rel="noreferrer">findahelpline.com</a>.</p></>
+  return <><a className="call" href="tel:14416"><span><span className="strong">Tele-MANAS</span><br /><span className="small">Free, any time of day, in about 20 Indian languages</span></span><b>14416</b></a>
+    <a className="call first" href="tel:112"><span><span className="strong">Emergency</span><br /><span className="small">If someone's in danger right now (India)</span></span><b>112</b></a>
+    <p className="small quiet">You can also reach Tele-MANAS on <a href="tel:18008914416">1800-891-4416</a>. Not in India? Call your local emergency number, or find a helpline at <a href="https://findahelpline.com" target="_blank" rel="noreferrer">findahelpline.com</a>.</p></>
 }
 export function HelpDialog() {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => { const f = () => { if (!ref.current?.open) ref.current?.showModal() }; openHelp.add(f); return () => { openHelp.delete(f) } }, [])
   return <dialog ref={ref} className="help" aria-labelledby="help-title" onClick={e => { if (e.target === ref.current) ref.current.close() }}>
-    <h2 id="help-title">Talk to a person now</h2>
-    <p>You do not have to be sure it is serious enough. You can call for yourself or for someone else.</p>
+    <h2 id="help-title">Let's get you to a real person</h2>
+    <p>You don't need to be sure it's "serious enough" to call. It's okay to call for a friend, too.</p>
     <Numbers />
     <button className="btn soft" onClick={() => ref.current?.close()}>Close</button>
   </dialog>

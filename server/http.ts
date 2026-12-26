@@ -11,19 +11,19 @@ export const route = (fn: (req: Request) => Promise<Response>) => async (req: Re
   try { return await fn(req) } catch (e) {
     if (e instanceof HttpError) return json({ error: e.message }, e.status)
     console.error('[api]', new URL(req.url).pathname, e instanceof Error ? e.message : 'unknown error')
-    return json({ error: 'Something went wrong on our side. Try again in a minute.' }, 500)
+    return json({ error: "Something broke on our end. Give it a minute and try again." }, 500)
   }
 }
 /** Reads JSON from our own pages only. Requests started by other sites are refused. */
 export async function readBody(req: Request, maxBytes = 20_000): Promise<Record<string, unknown>> {
   const origin = req.headers.get('origin')
   const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? new URL(req.url).host
-  if (!origin || !URL.canParse(origin) || new URL(origin).host !== host) throw new HttpError(403, 'This request did not come from MindBuddy.')
+  if (!origin || !URL.canParse(origin) || new URL(origin).host !== host) throw new HttpError(403, "That didn't come from MindBuddy, so we stopped it.")
   if (!req.headers.get('content-type')?.startsWith('application/json')) throw new HttpError(415, 'Send JSON.')
   const text = await req.text()
-  if (Buffer.byteLength(text) > maxBytes) throw new HttpError(413, 'That is too large to save.')
+  if (Buffer.byteLength(text) > maxBytes) throw new HttpError(413, "That's too big to save.")
   try { const b = JSON.parse(text); if (b && typeof b === 'object' && !Array.isArray(b)) return b } catch { /* handled below */ }
-  throw new HttpError(400, 'The request could not be read.')
+  throw new HttpError(400, "We couldn't read that. Try again?")
 }
 export const clientId = (req: Request) => sha(req.headers.get('x-real-ip') ?? req.headers.get('x-forwarded-for')?.split(',')[0] ?? 'local').slice(0, 24)
 
@@ -44,5 +44,5 @@ export async function limit(key: string, max: number, seconds: number) {
     const next = !seen || seen.resets < now ? { count: 1, resets: now + seconds * 1000 } : { ...seen, count: seen.count + 1 }
     memory.set(key, next); count = next.count
   }
-  if (count > max) throw new HttpError(429, 'Too many tries. Wait a few minutes and try again.')
+  if (count > max) throw new HttpError(429, "That's a lot of tries. Wait a few minutes, then have another go.")
 }

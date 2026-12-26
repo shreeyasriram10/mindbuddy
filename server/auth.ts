@@ -9,7 +9,7 @@ export async function verifyKey(authKey: string, salt: string, hash: string) {
   return timingSafeEqual(await hashKey(authKey, salt), Buffer.from(hash, 'hex'))
 }
 export const newSalt = () => randomBytes(16).toString('hex')
-export function needDatabase() { if (!hasDatabase()) throw new HttpError(503, 'Accounts are not set up on this site yet. Your entries are still saved on this device.') }
+export function needDatabase() { if (!hasDatabase()) throw new HttpError(503, "Accounts aren't switched on yet. Everything you write is still saved on this device.") }
 
 const local = (req: Request) => /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(new URL(req.url).host)
 const name = (req: Request) => (local(req) ? 'mb_session' : '__Host-mb_session')
@@ -38,6 +38,6 @@ export async function currentUser(req: Request) {
 export async function requireUser(req: Request) {
   needDatabase()
   const u = await currentUser(req)
-  if (!u) throw new HttpError(401, 'Sign in first.')
+  if (!u) throw new HttpError(401, "You'll need to sign in first.")
   return u
 }

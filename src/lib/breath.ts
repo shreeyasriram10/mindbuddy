@@ -1,10 +1,10 @@
 export type Pattern = { id: string; name: string; about: string; steps: [label: 'Breathe in' | 'Hold' | 'Breathe out' | 'Rest', seconds: number][] }
 export const PATTERNS: Pattern[] = [
-  { id: 'even', name: 'Even', about: 'In for 5, out for 5. A good place to start.', steps: [['Breathe in', 5], ['Breathe out', 5]] },
-  { id: 'long', name: 'Long out-breath', about: 'In for 4, out for 6. For slowing down.', steps: [['Breathe in', 4], ['Breathe out', 6]] },
-  { id: 'classic', name: 'Classic', about: 'In, hold and out for 4 each. The original MindBuddy breath.', steps: [['Breathe in', 4], ['Hold', 4], ['Breathe out', 4]] },
-  { id: 'box', name: 'Box', about: 'Four equal sides of 4 seconds. For staying focused.', steps: [['Breathe in', 4], ['Hold', 4], ['Breathe out', 4], ['Rest', 4]] },
-  { id: 'sleep', name: '4-7-8', about: 'In for 4, hold for 7, out for 8. For winding down at night.', steps: [['Breathe in', 4], ['Hold', 7], ['Breathe out', 8]] },
+  { id: 'even', name: 'Even', about: "In for 5, out for 5. Start here if you're not sure.", steps: [['Breathe in', 5], ['Breathe out', 5]] },
+  { id: 'long', name: 'Long out-breath', about: "In for 4, out for 6. Good when you're wound up.", steps: [['Breathe in', 4], ['Breathe out', 6]] },
+  { id: 'classic', name: 'Classic', about: "In, hold, out, 4 each. The one MindBuddy started with.", steps: [['Breathe in', 4], ['Hold', 4], ['Breathe out', 4]] },
+  { id: 'box', name: 'Box', about: "4 seconds on each side. Nice before an exam.", steps: [['Breathe in', 4], ['Hold', 4], ['Breathe out', 4], ['Rest', 4]] },
+  { id: 'sleep', name: '4-7-8', about: "In for 4, hold for 7, out for 8. Save it for bedtime.", steps: [['Breathe in', 4], ['Hold', 7], ['Breathe out', 8]] },
 ]
 const ease = (x: number) => 0.5 - Math.cos(Math.PI * x) / 2
 

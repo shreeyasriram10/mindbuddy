@@ -3,7 +3,7 @@ import { clientId, HttpError, json, limit, readBody, route } from '../server/htt
 import { looksLikeCrisis } from '../src/lib/safety.js'
 
 export const POST = route(async req => {
-  if (!companionReady(req)) throw new HttpError(503, 'AI replies are not set up on this site.')
+  if (!companionReady(req)) throw new HttpError(503, "AI replies aren't switched on.")
   const { messages } = await readBody(req)
   if (!Array.isArray(messages) || !messages.length) throw new HttpError(400, 'Write something first.')
   const clean = messages.slice(-12).flatMap((m: unknown) => {
@@ -21,9 +21,9 @@ export const POST = route(async req => {
     headers: { 'content-type': 'application/json', authorization: `Bearer ${companionAuth(req)}` },
     body: JSON.stringify({ model: process.env.COMPANION_MODEL, max_tokens: 400, messages: [{ role: 'system', content: SYSTEM }, ...clean] }),
   }).catch(() => null)
-  if (!res?.ok) { console.error('[companion] gateway status', res?.status ?? 'unreachable'); throw new HttpError(502, 'Nim could not reach the AI service.') }
+  if (!res?.ok) { console.error('[companion] gateway status', res?.status ?? 'unreachable'); throw new HttpError(502, "The AI didn't answer.") }
   const out = await res.json() as { choices?: { message?: { content?: string } }[] }
   const reply = out.choices?.[0]?.message?.content?.trim()
-  if (!reply) throw new HttpError(502, 'Nim could not reach the AI service.')
+  if (!reply) throw new HttpError(502, "The AI didn't answer.")
   return json({ reply, crisis: false })
 })
