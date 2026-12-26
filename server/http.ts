@@ -4,6 +4,8 @@ import { db, hasDatabase } from './db.js'
 export class HttpError extends Error { constructor(public status: number, message: string) { super(message) } }
 export const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...headers } })
+/** A locked vault as the app sends it: two base64 parts. */
+export const isBox = (b: unknown): b is string => typeof b === 'string' && /^[A-Za-z0-9+/=]+\.[A-Za-z0-9+/=]+$/.test(b)
 export const sha = (s: string) => createHash('sha256').update(s).digest('hex')
 
 /** Error handling for every route. Details go to the server log, never to the visitor. */

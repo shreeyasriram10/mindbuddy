@@ -40,7 +40,7 @@ Considered and left out: **Drei** (no helper was needed once the shaders were cu
 
 One JSON document under `mb_data_v2` in localStorage. Types are in `src/lib/types.ts`, validation and merging in `src/lib/data.ts`.
 
-Other keys: `mb_theme` (shared with v1), `mb_motion`, and the read-only v1 keys `mb_moods` and `mb_goals`.
+Other keys: `mb_theme` (shared with v1), `mb_motion`, `mb_owner` (email of the account last synced here), and the read-only v1 keys `mb_moods` and `mb_goals`.
 
 **Score:** 40 x (habits done today / habits) + 60 x (average of the last five moods), where happy = 1, good = 0.8, neutral = 0.6, sad = 0.3 and stressed = 0.2. These weights come from v1. It is a simple formula, not a clinical measure. With no moods there is no score.
 
@@ -56,7 +56,15 @@ Created on first request from `server/db.ts`: `users`, `sessions`, `vaults`, `ra
 - Wrong password and unknown email give the same answer and take the same work. Registration does reveal that an email is taken.
 - Content Security Policy and other headers are in `vercel.json`.
 - Entries on the device are not encrypted at rest, like any browser storage.
-- Not included yet: email verification and password change.
+- New passwords need 12 characters and some variety. This is checked in the browser, because the server never sees the password.
+- Changing the password ends every other session.
+- Not included: email verification, and password reset, which cannot exist without the server being able to read entries.
+
+## When things go wrong
+
+- Requests stop after 30 seconds with a message. Sync tries again when the connection returns, or when someone comes back to an open tab.
+- If a page fails to load, `src/components/Broken.tsx` explains it and offers a reload. If a new release replaced a file, the page reloads once by itself.
+- Table creation tries again if two first visitors arrive together.
 
 ## 3D performance
 

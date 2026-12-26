@@ -1,5 +1,7 @@
 # Sources and licences
 
+A shorter, plain version of this page is in the app at `/sources` (`src/content/credits.ts`).
+
 ## Original work
 
 - **Nim**, the globe, the four places, all shaders and all soundscapes were made for MindBuddy in code.

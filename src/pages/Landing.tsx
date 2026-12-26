@@ -35,9 +35,9 @@ function Flight({ progress, children }: { progress: React.RefObject<number>; chi
   const g = useRef<THREE.Group>(null); const { size, viewport } = useThree()
   useFrame(() => {
     if (!g.current) return
-    const p = progress.current, wide = size.width > 760; const into = THREE.MathUtils.smoothstep(p, 0.84, 1)
-    const x = wide ? viewport.width * 0.21 : 0, y = wide ? 0 : viewport.height * 0.2
-    const fit = wide ? Math.min(viewport.height * 0.36, viewport.width * 0.235) : Math.min(viewport.width * 0.42, viewport.height * 0.24)
+    const p = progress.current, wide = size.width > 760, short = !wide && size.height < 720; const into = THREE.MathUtils.smoothstep(p, 0.84, 1)
+    const x = wide ? viewport.width * 0.21 : 0, y = wide ? 0 : viewport.height * (short ? 0.265 : 0.2)
+    const fit = wide ? Math.min(viewport.height * 0.36, viewport.width * 0.235) : Math.min(viewport.width * 0.42, viewport.height * (short ? 0.17 : 0.24))
     g.current.position.set(x, y * (1 - into * 0.6), 0); g.current.scale.setScalar(fit * (1 + into * (wide ? 1.75 : 2.3))); g.current.rotation.y = Math.sin(p * 5) * 0.12 * (1 - into)
   })
   return <group ref={g}>{children}</group>
@@ -55,6 +55,8 @@ function Contact() {
     <label className="field">Name<input className="input" name="name" autoComplete="name" maxLength={120} required /></label><label className="field">Email<input className="input" name="email" type="email" autoComplete="email" maxLength={254} required /></label><label className="field">Message<textarea className="input" name="message" rows={5} maxLength={4000} required /></label>
     {error && <p className="notice bad" role="alert">{error}</p>}<button className="btn" style={{ justifySelf: 'start' }} disabled={state === 'busy'}>{state === 'busy' ? 'Sending…' : 'Send message'}</button></form>
 }
+
+const SignInLink = () => { const { email } = useCloud(); return !email ? <Link className="btn soft sign-link" to="/signin">Sign in</Link> : null }
 
 export default function Landing() {
   const root = useRef<HTMLDivElement>(null); const progress = useRef(0); const [mood, setMood] = useState<Mood>('good'); const [tried, setTried] = useState<Mood | null>(null); const triedNow = useRef<Mood | null>(null); const on = useMotionOn()
@@ -79,7 +81,7 @@ export default function Landing() {
   return (
     <div ref={root} className="land" data-mood={mood}>
       <a className="skip" href="#inside">Skip the story</a>
-      <header className="land-nav"><Link to="/" className="brand"><img src="/icon.svg" alt="" />MindBuddy</Link><div className="row" style={{ gap: 6 }}><button className="help-btn" onClick={showHelp}>I need help</button><Link className="btn ink" to="/app">Open</Link></div></header>
+      <header className="land-nav"><Link to="/" className="brand"><img src="/icon.svg" alt="" />MindBuddy</Link><div className="row" style={{ gap: 6 }}><button className="help-btn" onClick={showHelp}>I need help</button><SignInLink /><Link className="btn ink" to="/app">Open</Link></div></header>
       <main>
         <div className="story">
           <Stage className="sky" camera={{ position: [0, 0, 6], fov: 40 }} fallback={<FlatGlobe mood={mood} />}><Flight progress={progress}><World mood={mood} /></Flight></Stage>
@@ -99,7 +101,7 @@ export default function Landing() {
           <section className="promise"><div className="stack"><h2 className="big">Your diary, not ours</h2><p style={{ fontSize: '1.12rem' }}>You don't need an account. There are no ads, and nobody's tracking what you do here.</p><Link className="link" to="/privacy" style={{ justifySelf: 'start' }}>Read the whole privacy page</Link></div>
             <dl><div><dt>It stays on your device</dt><dd>Everything you write is saved in your own browser, unless you decide to sync it.</dd></div><div><dt>Synced copies are locked</dt><dd>If you do make an account, your entries are locked before they leave your device. We couldn't read them if we tried.</dd></div><div><dt>No made-up numbers</dt><dd>Every chart comes from what you've told it. If you haven't checked in, there's nothing to show.</dd></div><div><dt>It's an app, not a therapist</dt><dd>When you need a real person, there's a button for that on every page.</dd></div></dl></section>
           <section className="contact" id="contact"><div className="stack"><h2 className="big">Hi, I'm Shreeya</h2><p>I'm a computer science student, and I made MindBuddy. If something's broken, or you've got an idea for Nim, tell me. If you need support right now, please tap <button className="link" style={{ display: 'inline', padding: 0, minHeight: 0 }} onClick={showHelp}>I need help</button> instead, because I won't see messages here straight away.</p></div><Contact /></section>
-          <footer className="foot-links small"><span className="quiet">MindBuddy © 2026, made by Shreeya S</span><span className="row" style={{ gap: 22 }}><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><a href="https://github.com/shreeyasriram10/mindbuddy" target="_blank" rel="noreferrer">Source code</a></span></footer>
+          <footer className="foot-links small"><span className="quiet">MindBuddy © 2026, made by Shreeya S</span><span className="row" style={{ gap: 22 }}><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/sources">Sources</Link><a href="https://github.com/shreeyasriram10/mindbuddy" target="_blank" rel="noreferrer">Source code</a></span></footer>
         </div>
       </main>
     </div>

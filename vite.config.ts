@@ -37,7 +37,7 @@ function localApi(): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  Object.assign(process.env, loadEnv(mode, process.cwd(), ['DATABASE_URL', 'COMPANION_', 'AI_GATEWAY_']))
+  Object.assign(process.env, loadEnv(mode, process.cwd(), ['DATABASE_URL', 'POSTGRES_URL', 'COMPANION_', 'AI_GATEWAY_']))
   return {
     plugins: [react(), localApi()],
     build: { target: 'es2022', chunkSizeWarningLimit: 900 },

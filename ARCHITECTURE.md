@@ -24,6 +24,10 @@ flowchart LR
 
 **The server cannot read entries.** One password gives two unrelated keys (PBKDF2, 600,000 rounds, then HKDF). The sign-in key goes to the server, which keeps only a salted scrypt hash. The vault key stays on the device as a non-extractable `CryptoKey`. The cost is that a forgotten password cannot be reset, and the app says so.
 
+**Changing a password.** The browser unlocks the vault with the old key, locks it with the new one, and sends both changes together. The server applies them in one SQL statement, so the password and the vault it unlocks cannot disagree. Every other device is signed out.
+
+**Shared devices.** Signing out keeps entries on the device by default, and can clear them once they are safely synced. The device remembers which account last synced here (`mb_owner`), so signing in as someone else asks before two diaries are combined.
+
 **Merging without a server.** Because the server sees only ciphertext, devices merge. Each record has an update time and the newest wins; deletes are remembered. Saving uses a version number: a stale save gets a 409, then the client pulls, merges and retries. Device clocks decide "newest", so a badly wrong clock can win.
 
 **One table for weather.** `src/three/weather.ts` defines each mood's sky, light, clouds, rain, wind and Nim's expression.
