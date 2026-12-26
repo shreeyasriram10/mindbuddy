@@ -17,7 +17,7 @@ export function App() {
   const { pathname, hash } = useLocation(); const motionOn = useMotionOn(); const failed = useSaveFailed()
   useEffect(() => { document.documentElement.dataset.motion = motionOn ? 'on' : 'off' }, [motionOn])
   useEffect(() => { if (!hash) window.scrollTo(0, 0) }, [pathname, hash])
-  useEffect(() => { if (failed) say('This browser would not save that. Storage may be full or blocked.') }, [failed])
+  useEffect(() => { if (failed) say("Your browser wouldn't save that. It might be full, or in private mode.") }, [failed])
   if (pathname === '/' && OLD[hash]) return <Navigate to={OLD[hash]} replace />
   return (
     <>

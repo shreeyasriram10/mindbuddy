@@ -6,11 +6,12 @@ Run on 26 December 2026, on the `feat/immersive-3d-upgrade` branch, on Linux wit
 | --- | --- |
 | Type check and production build | Pass |
 | Unit and API tests (`npm test`) | 41 of 41 pass |
-| Browser run on a real Postgres (`tests/e2e/run.py`) | 52 of 52 pass |
+| Browser run on a real Postgres (`tests/e2e/run.py`) | 53 of 53 pass |
 | `npm audit` | No known vulnerabilities |
 
 ## What the browser run covers
 
+- The mood picker on the landing page changes the weather
 - v1 link, moods, goal and theme carry over, and v1 storage is left alone
 - Mood, tag, note, habit, journal and saved thoughts persist after a reload; undo works
 - Breathing and meditation run and close

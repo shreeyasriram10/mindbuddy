@@ -1,18 +1,18 @@
 import { Link } from 'react-router'
 import { usePageTitle } from '../components/ui'
-const TITLE = { privacy: 'Privacy', terms: 'Terms', missing: 'There is nothing here but sky' }
+const TITLE = { privacy: 'Privacy', terms: 'Terms', missing: "Nothing here but sky" }
 export default function Legal({ page }: { page: keyof typeof TITLE }) {
   usePageTitle(TITLE[page])
   return (
     <main id="main" className="article" style={{ margin: 'auto', padding: '40px 20px 80px' }}><Link className="brand" to="/"><img src="/icon.svg" alt="" />MindBuddy</Link><h1>{TITLE[page]}</h1>
-      {page === 'missing' && <><p>The page you were looking for has moved or never existed.</p><Link className="btn" style={{ justifySelf: 'start' }} to="/app">Go to today</Link></>}
-      {page === 'privacy' && <div className="stack"><p>MindBuddy keeps your entries in your own browser. There are no adverts, no trackers and no analytics cookies.</p>
-        <h2>On this device</h2><p>Check-ins, habits, journal entries and sessions are saved in your browser's storage. Anyone who can use this browser profile can read them. You can download or erase everything in Settings.</p>
-        <h2>If you create an account</h2><p>We store your email address, a scrambled form of a sign-in key made from your password, and an encrypted copy of your entries. The key that opens the entries never leaves your devices, so we cannot read them or reset your password. Deleting your account deletes all of it. One sign-in cookie keeps you signed in for 30 days.</p>
-        <h2>If you turn on AI replies</h2><p>The last few messages of that chat are sent to an AI model through Vercel AI Gateway to write a reply. MindBuddy does not save them. AI replies are off until you turn them on, and are only offered where the site owner has set them up.</p>
-        <h2>If you use the contact form</h2><p>Your name, email and message are stored so they can be answered.</p>
-        <h2>Limits on repeated requests</h2><p>To stop abuse, a scrambled form of your internet address is kept for a short time with a counter.</p></div>}
-      {page === 'terms' && <div className="stack"><p>MindBuddy is a self-care tool made by Shreeya S as a student project. It is free and comes as it is, without a guarantee that it will always be available.</p><h2>It is not medical care</h2><p>Nothing here diagnoses or treats a condition, and Nim is software. For medical advice, talk to a qualified professional. In an emergency in India, call 112. For mental health support at any hour, call Tele-MANAS on 14416.</p><h2>Your part</h2><p>Keep a backup of anything you would be sad to lose. Use the contact form and Nim respectfully.</p><p>The code is open source under the MIT licence.</p></div>}
+      {page === 'missing' && <><p>That page has moved, or it was never here. Happens to all of us.</p><Link className="btn" style={{ justifySelf: 'start' }} to="/app">Take me back</Link></>}
+      {page === 'privacy' && <div className="stack"><p>The short version: what you write stays on your device, there are no ads, and nobody's tracking you. Here's the longer version.</p>
+        <h2>What's on your device</h2><p>Your check-ins, habits, journal pages and sessions are saved in your browser. If someone else uses the same browser, they could read them. You can download everything or wipe it any time, in Settings.</p>
+        <h2>If you make an account</h2><p>We keep your email, a scrambled version of a sign-in key made from your password, and a locked copy of your entries. The key that unlocks them never leaves your devices, so we can't read them, and we can't reset your password. Delete your account and all of that goes too. We use one cookie, just to keep you signed in for 30 days.</p>
+        <h2>If you switch on AI replies</h2><p>Your last few messages in that chat go to an AI model through Vercel AI Gateway, so it can write back. We don't save them. It's off until you turn it on.</p>
+        <h2>If you send me a message</h2><p>Your name, email and message are stored so I can write back.</p>
+        <h2>Stopping spam</h2><p>To block people from hammering the site, we keep a scrambled form of your internet address for a short while, with a counter next to it.</p></div>}
+      {page === 'terms' && <div className="stack"><p>MindBuddy is a free student project by Shreeya S. I can't promise it'll always be online or bug-free, but I hope it helps.</p><h2>It isn't medical care</h2><p>Nothing here can diagnose or treat anything, and Nim isn't a person. For medical advice, please see a professional. In an emergency in India, call 112. To talk to someone about how you're feeling, any time of day, call Tele-MANAS on 14416.</p><h2>What I'd ask of you</h2><p>If there's something here you'd hate to lose, download a backup. And please be kind when you use the contact form.</p><p>The code is open source under the MIT licence, so have a look around.</p></div>}
     </main>
   )
 }

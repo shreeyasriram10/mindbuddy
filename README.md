@@ -1,6 +1,6 @@
 # MindBuddy
 
-A private place to check in with yourself. Your mood is the weather inside a small glass world, and Nim, a cloud, keeps you company.
+So, how are you really? MindBuddy lets you answer that as weather. Pick a sky, watch it change inside a little glass world, and let Nim the cloud keep you company.
 
 ![MindBuddy landing page](public/og.jpg)
 
@@ -12,7 +12,7 @@ MindBuddy is a self-care tool, not medical care. In India, call Tele-MANAS on **
 
 | Page | What you can do |
 | --- | --- |
-| Today | Pick a mood as weather in an interactive 3D globe, add tags and a note, tick daily habits, see your score, save thoughts |
+| Today | Pick a mood as weather in an interactive 3D globe, add tags and a note, see your week as weather, tick off little things, and watch your score rise like a sun |
 | Breathe | Follow Nim through five rhythms for 1, 3 or 5 minutes |
 | Meditate | Sit in four 3D places with live sound and quiet guidance, for 2 to 20 minutes |
 | Journal | Write with prompts, autosave, search, delete with undo |

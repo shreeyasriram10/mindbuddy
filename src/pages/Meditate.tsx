@@ -36,10 +36,10 @@ function Sitting({ place, minutes, close }: { place: (typeof PLACES)[number]; mi
     <dialog ref={ref} className="sit" aria-label={`Sitting at ${place.name}`} onClose={() => { save(); close() }}>
       <div className="scene" style={{ background: `url(${IMG[place.id]}) center/cover` }}><Stage className="scene" camera={{ position: [0, 1.25, 5], fov: 42 }}><Place id={place.id} /></Stage></div>
       <AnimatePresence>{showing && <motion.p key={line} className="caption" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4 }}>{GUIDANCE[line]}</motion.p>}</AnimatePresence>
-      {done ? <div className="done" role="status"><NimLottie kind="celebrate" /><h2>You sat for {minutes} minutes</h2><p>Take the quiet with you. It is ticked off for today.</p><button className="btn" autoFocus onClick={leave}>Back to MindBuddy</button></div>
+      {done ? <div className="done" role="status"><NimLottie kind="celebrate" /><h2>{minutes} whole minutes. Well done!</h2><p>Try to carry a bit of that quiet with you. We've ticked it off for today.</p><button className="btn" autoFocus onClick={leave}>I'm back</button></div>
         : <div className="controls"><span className="time" role="timer">{clock(left)}</span><button className="btn" onClick={() => setPaused(!paused)}>{paused ? 'Resume' : 'Pause'}</button>
           <button className="btn soft" aria-pressed={sound} onClick={() => setSound(!sound)}>{sound ? <SpeakerHighIcon size={20} /> : <SpeakerSlashIcon size={20} />}{sound ? 'Sound on' : 'Sound off'}</button>
-          <button className="btn soft" aria-pressed={guide} onClick={() => setGuide(!guide)}>{guide ? 'Words on' : 'Words off'}</button><button className="btn soft" onClick={leave}>End</button></div>}
+          <button className="btn soft" aria-pressed={guide} onClick={() => setGuide(!guide)}>{guide ? 'Words on' : 'Words off'}</button><button className="btn soft" onClick={leave}>Leave</button></div>}
     </dialog>
   )
 }
@@ -48,7 +48,7 @@ export default function Meditate() {
   const [minutes, setMinutes] = useState(2); const [open, setOpen] = useState<(typeof PLACES)[number] | null>(null)
   return (
     <>
-      <header><h1>Go somewhere quiet</h1><p className="quiet">Choose how long, then a place. Each one has its own light, weather and sound.</p></header>
+      <header><h1>Go somewhere quiet</h1><p className="quiet">How long have you got? Pick that first, then pick a place. Put your earphones in if you can.</p></header>
       <div className="row" role="group" aria-label="Length">{[2, 5, 10, 20].map(m => <button key={m} className="chip" aria-pressed={minutes === m} onClick={() => setMinutes(m)}>{m} minutes</button>)}</div>
       <div className="places">{PLACES.map(p => <button key={p.id} className="place" onClick={() => setOpen(p)}><img src={IMG[p.id]} alt="" width="960" height="600" /><span className="label"><b>{p.name}</b><span>{p.about}</span></span></button>)}</div>
       {open && <Sitting place={open} minutes={minutes} close={() => setOpen(null)} />}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { SkyIcon } from '../components/Sky'
 import { Empty, usePageTitle } from '../components/ui'
 import { addDays, daily, distribution, habitEffects, MOOD_VALUE, nearestMood, type DayPoint } from '../lib/data'
 import { useData } from '../lib/store'
@@ -35,24 +36,24 @@ function Chart({ days }: { days: DayPoint[] }) {
   )
 }
 export default function Insights() {
-  usePageTitle('Insights')
+  usePageTitle("How you've been")
   const data = useData(); const [range, setRange] = useState(30)
   const days = daily(data, range); const since = addDays(Date.now(), -range + 1).setHours(0, 0, 0, 0); const shares = distribution(data, since); const total = shares.reduce((n, s) => n + s.count, 0)
   const top = Math.max(...shares.map(s => s.count)); const most = shares.filter(s => s.count === top); const effects = habitEffects(data)
   const sat = data.sessions.filter(s => s.t >= since); const mins = (k: string) => Math.round(sat.filter(s => s.kind === k).reduce((n, s) => n + s.seconds, 0) / 60)
-  if (!data.moods.length) return <><header><h1>Insights</h1></header><section className="panel"><Empty title="Your sky will show up here"><p>Check in a few times and this page fills with your own patterns. Everything here is counted from your entries, never guessed.</p><Link className="btn" to="/app">Check in now</Link></Empty></section></>
+  if (!data.moods.length) return <><header><h1>How you've been</h1></header><section className="panel"><Empty title="Nothing here yet"><p>Check in a few times and you'll start to see patterns. It only ever counts what you've told it, so no guessing.</p><Link className="btn" to="/app">Check in now</Link></Empty></section></>
   return (
     <>
-      <header className="row between" style={{ display: 'flex' }}><h1>Insights</h1><div className="row" role="group" aria-label="Period" style={{ gap: 6 }}>{[7, 30, 90].map(n => <button key={n} className="chip" aria-pressed={range === n} onClick={() => setRange(n)}>{n} days</button>)}</div></header>
-      {total ? <section className="panel stack"><div><h2>{most.length === 1 ? `Mostly ${MOOD_LABEL[most[0].mood].toLowerCase()} in these ${range} days` : `A mixed sky in these ${range} days`}</h2><p className="quiet">{total} {total === 1 ? 'check-in' : 'check-ins'} on {days.filter(d => d.count).length} {days.filter(d => d.count).length === 1 ? 'day' : 'days'}. Each dot is that day's average. Gaps are days without a check-in.</p></div><Chart days={days} />
-        <details><summary className="link">Show as a table</summary><div style={{ maxHeight: 280, overflow: 'auto' }}><table><thead><tr><th>Day</th><th>Average mood</th><th>Check-ins</th></tr></thead><tbody>{days.filter(d => d.mood).reverse().map(d => <tr key={d.day}><td>{short(d.date)}</td><td>{MOOD_LABEL[d.mood!]}</td><td>{d.count}</td></tr>)}</tbody></table></div></details></section>
-        : <section className="panel"><p>No check-ins in the last {range} days. Try a longer period.</p></section>}
+      <header className="row between" style={{ display: 'flex' }}><h1>How you've been</h1><div className="row" role="group" aria-label="Period" style={{ gap: 6 }}>{[7, 30, 90].map(n => <button key={n} className="chip" aria-pressed={range === n} onClick={() => setRange(n)}>{n} days</button>)}</div></header>
+      {total ? <section className="panel stack"><div><h2>{most.length === 1 ? `Mostly ${MOOD_LABEL[most[0].mood].toLowerCase()}, these last ${range} days` : `A bit of everything, these last ${range} days`}</h2><p className="quiet">{total} {total === 1 ? 'check-in' : 'check-ins'} on {days.filter(d => d.count).length} {days.filter(d => d.count).length === 1 ? 'day' : 'days'}. Each dot is one day. If there's a gap, you didn't check in, and that's fine.</p></div><Chart days={days} />
+        <details><summary className="link">Show me the numbers</summary><div style={{ maxHeight: 280, overflow: 'auto' }}><table><thead><tr><th>Day</th><th>Average mood</th><th>Check-ins</th></tr></thead><tbody>{days.filter(d => d.mood).reverse().map(d => <tr key={d.day}><td>{short(d.date)}</td><td>{MOOD_LABEL[d.mood!]}</td><td>{d.count}</td></tr>)}</tbody></table></div></details></section>
+        : <section className="panel"><p>You haven't checked in for {range} days. Try looking further back.</p></section>}
       <div className="two">
-        {total > 0 && <section className="panel stack"><h2>How often each mood came up</h2><div>{shares.map(s => <div className="bar-row" key={s.mood}><span>{MOOD_LABEL[s.mood]}</span><div className="track"><i style={{ width: `${s.share * 100}%`, '--c': `var(--${s.mood})` } as React.CSSProperties} /></div><span className="small quiet">{s.count} ({Math.round(s.share * 100)}%)</span></div>)}</div></section>}
-        <section className="panel stack"><h2>Quiet time</h2>{sat.length ? <p style={{ fontSize: '1.15rem' }}>{mins('breathe')} minutes breathing and {mins('meditate')} minutes sitting, over {sat.length} {sat.length === 1 ? 'session' : 'sessions'}.</p> : <p>No sessions in this period yet.</p>}<div className="row" style={{ gap: 22 }}><Link className="link" to="/app/breathe">Breathe</Link><Link className="link" to="/app/meditate">Meditate</Link></div></section>
+        {total > 0 && <section className="panel stack"><h2>What came up most</h2><div>{shares.map(s => <div className="bar-row" key={s.mood}><span className="row" style={{ gap: 8, flexWrap: 'nowrap' }}><SkyIcon mood={s.mood} size={28} />{MOOD_LABEL[s.mood]}</span><div className="track"><i style={{ width: `${s.share * 100}%`, '--c': `var(--${s.mood})` } as React.CSSProperties} /></div><span className="small quiet">{s.count} ({Math.round(s.share * 100)}%)</span></div>)}</div></section>}
+        <section className="panel stack"><h2>Time you took for yourself</h2>{sat.length ? <p style={{ fontSize: '1.15rem' }}>{mins('breathe')} min breathing and {mins('meditate')} min sitting quietly.</p> : <p>None yet. Even one minute counts.</p>}<div className="row" style={{ gap: 22 }}><Link className="link" to="/app/breathe">Breathe</Link><Link className="link" to="/app/meditate">Meditate</Link></div></section>
       </div>
-      <section className="panel stack"><h2>Habits and mood</h2>{effects.length ? <><table><thead><tr><th>Habit</th><th>Days you did it</th><th>Other days</th></tr></thead><tbody>{effects.map(e => <tr key={e.habit}><td>{e.habit}</td><td>{MOOD_LABEL[nearestMood(e.with)]}</td><td>{MOOD_LABEL[nearestMood(e.without)]}</td></tr>)}</tbody></table><p className="small quiet">Average mood over the last 90 days. The two go together sometimes; that does not mean one causes the other.</p></> : <p className="quiet">Once a habit has at least four days done and four days not done, with check-ins on both, you will see how your mood compares.</p>}</section>
-      <p className="small quiet">These are notes to yourself, not a health assessment. If low days last two weeks or more, consider talking to a doctor or counsellor.</p>
+      <section className="panel stack"><h2>Do the little things help?</h2>{effects.length ? <><table><thead><tr><th>Habit</th><th>When you did it</th><th>When you didn't</th></tr></thead><tbody>{effects.map(e => <tr key={e.habit}><td>{e.habit}</td><td>{MOOD_LABEL[nearestMood(e.with)]}</td><td>{MOOD_LABEL[nearestMood(e.without)]}</td></tr>)}</tbody></table><p className="small quiet">This is your average mood over the last 90 days. It might be a coincidence, but it's interesting, right?</p></> : <p className="quiet">Keep going! Once you've got about four days with a habit and four without, you'll see how your mood compares.</p>}</section>
+      <p className="small quiet">This isn't a diagnosis, just your own notes added up. If the low days go on for two weeks or more, please talk to a doctor or a counsellor.</p>
     </>
   )
 }
