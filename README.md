@@ -49,7 +49,7 @@ Copy `.env.example` to `.env`, or add these in Vercel under Project Settings, En
 | `AI_GATEWAY_API_KEY` | Only needed outside Vercel, or if OIDC is off |
 | `COMPANION_DAILY_LIMIT` | Total AI replies a day, 200 by default |
 
-To switch accounts on in Vercel: open the project, go to Storage, create a Neon Postgres database on the free plan, connect it to the project, then redeploy. Vercel adds `DATABASE_URL` by itself.
+The live site already has its database. To set up your own copy in Vercel: open the project, go to Storage, create a Neon Postgres database on the free plan, connect it to the project, then redeploy. Vercel adds `DATABASE_URL` by itself.
 
 ## Documentation
 
