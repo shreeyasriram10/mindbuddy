@@ -1,0 +1,1 @@
+{ "name": "MindBuddy", "short_name": "MindBuddy", "description": "Tell a little cloud how you're feeling.", "start_url": "/app", "display": "standalone", "background_color": "#ECE8FD", "theme_color": "#6D4AE8", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

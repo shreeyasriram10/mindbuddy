@@ -1,52 +1,64 @@
 # MindBuddy
 
-A lightweight mental-wellness companion page: log your mood, tick off daily self-care goals and follow a guided breathing exercise. Plain HTML, CSS and JavaScript, with data stored only in your browser.
+So, how are you really? MindBuddy lets you answer that as weather. Pick a sky, watch it change inside a little glass world, and let Nim the cloud keep you company.
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![MindBuddy landing page](public/og.jpg)
 
-**Live demo:** https://mindbuddy-pi.vercel.app/
+**Live site:** https://mindbuddy-pi.vercel.app/
+
+MindBuddy is a self-care tool, not medical care. In India, call Tele-MANAS on **14416** for mental health support at any hour, or **112** in an emergency.
 
 ## What it does
 
-- **Mood check-in:** pick one of five moods (happy, good, neutral, sad, stressed) and get a short supportive message. Entries are saved to `localStorage` and the last 8 are listed
-- **Daily goals:** checklist with a progress bar; state persists between visits
-- **Wellness score:** a simple formula combining goal completion (40%) and your last five moods (60%)
-- **Mood analytics:** most frequent mood, distribution bars and a 7-day activity chart
-- **Self-care tools:** random affirmations, wellness tips and a 4-second inhale / hold / exhale breathing guide
-- **Resources and crisis card:** static self-help topics, plus a "Get Help" modal
-- **Contact form:** client-side validation only. Messages are not sent anywhere
-- Dark mode toggle, mobile nav, scroll reveal and a back-to-top button
+| Page | What you can do |
+| --- | --- |
+| Today | Pick a mood as weather in an interactive 3D globe, add tags and a note, see your week as weather, tick off little things, and watch your score rise like a sun |
+| Breathe | Follow Nim through five rhythms for 1, 3 or 5 minutes |
+| Meditate | Sit in four 3D places with live sound and quiet guidance, for 2 to 20 minutes |
+| Journal | Write with prompts, autosave, search, delete with undo |
+| Talk to Nim | On-device replies written in advance, optional AI replies, and helplines shown at once when a message suggests danger |
+| Insights | Daily mood chart, distribution and habit comparison, all counted from your own entries |
+| Learn | Twelve short guides with named sources |
+| Settings | Light and dark, movement on or off, backup and restore, optional encrypted sync |
 
-MindBuddy is a self-care aid, not a medical or crisis service.
+Everything works without an account and is saved in the browser. People who used MindBuddy v1 keep their moods, goals and theme.
 
-## Run locally
+## Run it
 
-No dependencies and no build step:
+Needs Node 22 or newer.
 
 ```bash
 git clone https://github.com/shreeyasriram10/mindbuddy.git
 cd mindbuddy
-python3 -m http.server 8000   # or just open index.html
+npm install
+npm run dev      # http://localhost:5173, API included
+npm test         # unit and API tests
+npm run build    # type check and production build
 ```
 
-## Files
+## Optional features
 
-```
-index.html   # page sections and modal
-style.css    # light/dark theme and layout
-script.js    # mood tracking, goals, analytics, breathing, form validation
-```
+Copy `.env.example` to `.env`, or add these in Vercel under Project Settings, Environment Variables, then redeploy.
 
-## Ideas for later
+| Variable | Turns on |
+| --- | --- |
+| `DATABASE_URL` | Accounts, encrypted sync, contact form delivery, shared rate limits. Any Postgres. Tables are created on first use |
+| `COMPANION_MODEL` | AI replies through Vercel AI Gateway, for example `anthropic/claude-haiku-5.5`. Uses paid credits |
+| `AI_GATEWAY_API_KEY` | Only needed outside Vercel, or if OIDC is off |
+| `COMPANION_DAILY_LIMIT` | Total AI replies a day, 200 by default |
 
-- Show India-specific helplines (112, Tele-MANAS 14416) in the crisis modal
-- Journaling with export, and reminders
-- Charts with labelled days
+## Documentation
+
+- [Architecture](ARCHITECTURE.md)
+- [Technical documentation](TECHNICAL_DOCUMENTATION.md)
+- [API inventory](API_INVENTORY.md)
+- [Testing report](TESTING_REPORT.md)
+- [Sources and licences](SOURCES.md)
+
+The original single-page version is kept in [`legacy/v1`](legacy/v1).
 
 ## Author
 
-Built by [Shreeya S](https://github.com/shreeyasriram10).
+Designed and built by [Shreeya S](https://github.com/shreeyasriram10), with help from AI tools.
 
 License: [MIT](LICENSE).
