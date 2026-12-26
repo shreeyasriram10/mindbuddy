@@ -39,7 +39,8 @@ Run on 26 December 2026, on the `feat/sign-in-and-sources` branch, on Linux with
 
 ## Not tested
 
-- AI replies with a real model. The gateway call is tested against a stand-in, including failures.
+- AI replies with a real model. On a Vercel preview the gateway answered that the account needs a card first, and the app fell back to Nim's own reply as designed.
+- Accounts on Vercel itself, which has no database yet. They were tested on a real Postgres locally.
 - Real phones, Safari and Firefox. Phone layouts were checked at 320 and 390 px in Chrome.
 - Frame rate on a real graphics card.
 - A screen reader used by a person.

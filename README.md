@@ -45,7 +45,7 @@ Copy `.env.example` to `.env`, or add these in Vercel under Project Settings, En
 | Variable | Turns on |
 | --- | --- |
 | `DATABASE_URL` or `POSTGRES_URL` | Accounts, encrypted sync, contact form delivery, shared rate limits. Any Postgres. Tables are created on first use |
-| `COMPANION_MODEL` | AI replies through Vercel AI Gateway, for example `anthropic/claude-haiku-5.5`. Uses paid credits |
+| `COMPANION_MODEL` | AI replies through Vercel AI Gateway, for example `anthropic/claude-haiku-5.5`. Uses paid credits, and Vercel needs a card on the account first, even for its free credit |
 | `AI_GATEWAY_API_KEY` | Only needed outside Vercel, or if OIDC is off |
 | `COMPANION_DAILY_LIMIT` | Total AI replies a day, 200 by default |
 
