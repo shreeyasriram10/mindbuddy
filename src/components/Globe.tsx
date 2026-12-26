@@ -3,11 +3,12 @@ import type { ReactNode } from 'react'
 import { Stage } from '../three/Stage'
 import { WEATHER } from '../three/weather'
 import { World } from '../three/World'
+import { NimDrawing } from './Sky'
 import type { Mood } from '../lib/types'
 
 export function FlatGlobe({ mood }: { mood: Mood }) {
   const w = WEATHER[mood]
-  return <div style={{ display: 'grid', placeItems: 'center', height: '100%' }}><div style={{ width: 'min(72%, 280px)', aspectRatio: '1', borderRadius: '50%', boxShadow: 'inset 0 0 0 8px rgb(255 255 255 / .5)', background: `linear-gradient(${w.top}, ${w.low} 62%, ${w.land} 63%)` }} /></div>
+  return <div className="flat"><div style={{ background: `linear-gradient(${w.top}, ${w.low} 62%, ${w.land} 63%)` }}><NimDrawing /></div></div>
 }
 /** Keeps the whole globe in view when the canvas is taller than it is wide. */
 function Fit({ children }: { children: ReactNode }) { const v = useThree(s => s.viewport); return <group scale={Math.min(1, v.width / 2.16)}>{children}</group> }
