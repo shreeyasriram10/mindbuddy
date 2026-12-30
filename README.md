@@ -59,7 +59,6 @@ The live site already has its database. To set up your own copy in Vercel: open 
 - [Testing report](TESTING_REPORT.md)
 - [Sources and licences](SOURCES.md)
 
-The original single-page version is kept in [`legacy/v1`](legacy/v1).
 
 ## Author
 
